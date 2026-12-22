@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE map SYSTEM "http://java.sun.com/dtd/preferences.dtd">
+<map MAP_XML_VERSION="1.0">
+  <entry key="backgroundColor" value="0"/>
+  <entry key="conflictColor" value="16763080"/>
+  <entry key="cursorColor" value="16711680"/>
+  <entry key="listSelectionBgColor" value="255"/>
+  <entry key="listSelectionFgColor" value="16777215"/>
+  <entry key="markerColor" value="65280"/>
+  <entry key="selectionColor" value="15132390"/>
+  <entry key="timingMarkerColor" value="13158600"/>
+  <entry key="valueColor" value="65535"/>
+  <entry key="waveformColor" value="16777215"/>
+</map>
