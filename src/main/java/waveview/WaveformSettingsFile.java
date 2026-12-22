@@ -17,6 +17,8 @@
 package waveview;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.io.IOException;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -55,16 +57,15 @@ public final class WaveformSettingsFile {
     }
 
     /// @param file Name of a waveform file
-    /// @returns configuration file for this (a .dotfile in the same
+    /// @returns configuration file for this (a .dotfile in the home
     /// directory)
     public static File settingsFileName(File waveformFile) throws IOException {
-        String parent = waveformFile.getParent();
-        String path;
-        if (parent == null) {
-            path = "." + waveformFile.getName() + ".waveconfig";
-        } else {
-            path = waveformFile.getParent() + "/." + waveformFile.getName() + ".waveconfig";
-        }
+        Path stateDir = Path.of(System.getProperty("user.home"), ".local", "state", "waveview");
+        String safeName = waveformFile.toPath().toAbsolutePath().normalize().toString()
+            .replace('/', '_')
+            .replace('\\', '_');
+        Files.createDirectories(stateDir);
+        String path = stateDir.resolve(safeName + ".waveconfig").toString();
 
         return new File(path);
     }
