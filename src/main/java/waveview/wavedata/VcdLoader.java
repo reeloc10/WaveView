@@ -197,14 +197,6 @@ public final class VcdLoader implements WaveformLoader {
 
         Var var = varMap.get(id);
         if (var == null) {
-            // We've never seen this var before
-            // If there is a width declaration (which wasn't consumed above
-            // because there was no space), strip it off.
-            int openBracket = netName.indexOf('[');
-            if (openBracket != -1) {
-                netName = netName.substring(0, openBracket);
-            }
-
             waveformBuilder.newNet(nextNetIndex, netName, width);
             varMap.put(id, new Var(nextNetIndex, width));
             nextNetIndex++;
